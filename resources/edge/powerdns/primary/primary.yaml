@@ -44,7 +44,7 @@ spec:
         - {key: node-role.kubernetes.io/master, operator: Exists, effect: NoSchedule}
       containers:
         - name: pdns
-          image: dl010/powerdns-auth:5.0.10@sha256:ec67e54f5137b5df08483107f2880db562383a3ff109a199ee0e55f798ea7f3a
+          image: dl010/powerdns-auth:5.0.11@sha256:dff4c973879ac0ca39ef2d335d9cb3c4b16d487a40bab3788d9b08ae2c7990e7
           securityContext:
             runAsUser: 0   # binds port 53, like the edge pods
             runAsGroup: 0
