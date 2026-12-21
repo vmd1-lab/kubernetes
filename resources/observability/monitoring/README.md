@@ -7,7 +7,7 @@ The monitoring namespace deploys log aggregation (`loki` + `promtail`), metrics 
 | File | Description |
 | :--- | :--- |
 | [manifest.yaml](manifest.yaml) | Comprehensive deployment manifest containing Loki (and configmaps/volumes), Prometheus (metrics server), Grafana Server (with CNPG backend connection details), services, and IngressRoutes. |
-| [../../edge/podflow/podflow.yaml](../../edge/podflow/podflow.yaml) (edge layer) | The `podflow` per-pod network flow agent: ServiceAccount, ClusterRole/Binding and a host-network DaemonSet (with `TAILNET=true` it also attributes traffic leaving through Tailscale exit nodes and subnet routers to the tailnet device that sent it; privileged + `hostPID` for that) (source in [vmd1-lab/podflow](https://github.com/vmd1-lab/podflow), design in [PODFLOW-PLAN.md](PODFLOW-PLAN.md)). |
+| [../../edge/podflow/podflow.yaml](../../edge/podflow/podflow.yaml) (edge layer) | The `podflow` per-pod network flow agent: ServiceAccount, ClusterRole/Binding and a host-network DaemonSet (with `TAILNET=true` it also attributes traffic leaving through Tailscale exit nodes and subnet routers to the tailnet device that sent it; privileged + `hostPID` for that) (source in [vmd1-lab/podflow](https://github.com/vmd1-lab/podflow), design in PODFLOW-PLAN.md (project wiki)). |
 | [../../edge/monitoring-agents/agents.yaml](../../edge/monitoring-agents/agents.yaml) (edge layer) | The node agents: `node-exporter` and `promtail` DaemonSets with their ServiceAccount, RBAC, `promtail-config` ConfigMap and the `node-exporter` Service. They run on every node, so they live in the edge layer. |
 | [kube-state-metrics.yaml](kube-state-metrics.yaml) | Configuration deployment file setting up the Kube-State-Metrics broker agent to expose low-level cluster object metrics to Prometheus. |
 | [dashboards.yaml](dashboards.yaml) | Pre-configured dashboard payloads to load default views into Grafana (Node details, Longhorn, Postgres CNPG, Prometheus internals, Traefik traffic). |
@@ -16,7 +16,7 @@ The monitoring namespace deploys log aggregation (`loki` + `promtail`), metrics 
 | [example-not-working-traefik-dash.json](example-not-working-traefik-dash.json) | Backup archive of a non-functional dashboard version preserved for debugging purposes. |
 | [download-dashboards.ps1](download-dashboards.ps1) | PowerShell script used to fetch the latest production dashboards from public Grafana APIs. |
 | [download-ksm.ps1](download-ksm.ps1) | PowerShell script to download the target Kube-State-Metrics deployment templates. |
-| [PODFLOW-PLAN.md](PODFLOW-PLAN.md) | Plan (not yet deployed) for per-pod network flow visibility: a conntrack-based `podflow` agent feeding Prometheus and Loki, with router-style Grafana dashboards, and the Loki + Prometheus storage budget (70Gi, 30d). |
+| PODFLOW-PLAN.md (project wiki) | Plan (not yet deployed) for per-pod network flow visibility: a conntrack-based `podflow` agent feeding Prometheus and Loki, with router-style Grafana dashboards, and the Loki + Prometheus storage budget (70Gi, 30d). |
 
 ## Design Decisions
 

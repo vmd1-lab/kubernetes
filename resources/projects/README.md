@@ -13,4 +13,4 @@ Project backends. Applied by the `projects` Flux Kustomization ([../../clusters/
 ## Related
 
 - [../README.md](../README.md): how the groups fit together.
-- [../../../cluster-info.md](../../../cluster-info.md): cluster inventory.
+- ../../../cluster-info.md (project wiki): cluster inventory.

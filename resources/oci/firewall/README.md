@@ -1,6 +1,6 @@
 # Firewall rules (`resources/oci/firewall/`)
 
-`FirewallRule` objects (`network.vmd1.homelab/v1alpha1`, cluster-scoped, short name `fr`) reconciled by [oci-port-controller](../../operators/oci-port-controller/README.md). Every object here has `type: OCI`: the controller adds the ports to the OCI subnet security list of each selected node. (`type: Host`, enforced on the node, arrives in Phase F of the [edge node roadmap](../../../../docs/edge-node-roadmap.md).) Reconciled by Flux **after** the CRDs & operators layer, so the CRD and controller exist before these instances are applied. This directory replaces `oci/port-rules/` (the `OCIPortRule` objects).
+`FirewallRule` objects (`network.vmd1.homelab/v1alpha1`, cluster-scoped, short name `fr`) reconciled by [oci-port-controller](../../operators/oci-port-controller/README.md). Every object here has `type: OCI`: the controller adds the ports to the OCI subnet security list of each selected node. (`type: Host`, enforced on the node, arrives in Phase F of the edge node roadmap (project wiki).) Reconciled by Flux **after** the CRDs & operators layer, so the CRD and controller exist before these instances are applied. This directory replaces `oci/port-rules/` (the `OCIPortRule` objects).
 
 ## Table of Contents
 

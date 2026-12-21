@@ -14,4 +14,4 @@ Metrics, logs, uptime, alerts and cluster views. The node agents (node-exporter,
 ## Related
 
 - [../README.md](../README.md): how the groups fit together.
-- [../../../cluster-info.md](../../../cluster-info.md): cluster inventory.
+- ../../../cluster-info.md (project wiki): cluster inventory.

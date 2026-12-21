@@ -13,4 +13,4 @@ Home automation and the home network. Applied by the `home` Flux Kustomization (
 ## Related
 
 - [../README.md](../README.md): how the groups fit together.
-- [../../../cluster-info.md](../../../cluster-info.md): cluster inventory.
+- ../../../cluster-info.md (project wiki): cluster inventory.

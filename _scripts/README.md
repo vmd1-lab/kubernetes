@@ -53,7 +53,7 @@ _scripts/slim-node.sh <ssh-target> --apply   # stop, disable and purge
 
 - For the 1 GB Ubuntu ingress nodes, where `ModemManager`, `udisks2` and `fwupd` use 25 to 65 MB of the roughly 250 MB left, and `snapd` and `apport` add 20 to 25 s of boot work.
 - Refuses while any snap is installed, and if the simulated removal would also take SSH, cloud-init, networking, Tailscale, `open-iscsi`/`multipath-tools` (the OCI boot disk), a kernel or a base meta-package.
-- Run it on one node at a time and check the node is Ready afterwards. See [../../docs/host-config.md](../../docs/host-config.md) for where it has been applied.
+- Run it on one node at a time and check the node is Ready afterwards. See ../../docs/host-config.md (project wiki) for where it has been applied.
 
 ## load-test.js
 
@@ -68,5 +68,5 @@ Thresholds assert that p(95) latency stays under 500ms and the error rate below 
 ## Related
 
 - [../../.sops.yaml](../../.sops.yaml) — SOPS/Age encryption configuration (referenced by `apply-secrets.sh`).
-- [../../cluster-info.md](../../cluster-info.md) — lists this script as the secrets helper.
+- ../../cluster-info.md (project wiki) — lists this script as the secrets helper.
 - [../../README.md](../../README.md) — repository overview and maintenance policy.

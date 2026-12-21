@@ -26,4 +26,4 @@ This folder bootstraps **FluxCD** on the `vmd1` cluster and connects it to this 
 
 - [../README.md](../README.md) — the cluster-level Kustomizations driven by this bootstrap.
 - [../../resources/README.md](../../../resources/README.md) — the manifest layers reconciled by Flux.
-- [../../../cluster-info.md](../../../../cluster-info.md) — Flux reconciliation details (`flux.kustomizations`).
+- ../../../cluster-info.md (project wiki) — Flux reconciliation details (`flux.kustomizations`).

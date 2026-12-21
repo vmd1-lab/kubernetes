@@ -43,6 +43,6 @@ See [_scripts/README.md](_scripts/README.md) for standalone operational scripts.
 
 ## Related
 
-- [../cluster-info.md](../cluster-info.md) — machine-readable cluster inventory.
+- ../cluster-info.md (project wiki) — machine-readable cluster inventory.
 - [../.sops.yaml](../.sops.yaml) — SOPS encryption configuration.
 - [../README.md](../README.md) — root repository documentation.

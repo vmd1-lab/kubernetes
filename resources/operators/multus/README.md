@@ -44,4 +44,4 @@ metadata:
 
 - [../longhorn/README.md](../longhorn/README.md) — Longhorn operator that consumes `storage-macvlan-eth0`.
 - [../README.md](../README.md) — the CRDs & operators layer this folder belongs to.
-- [../../../cluster-info.md](../../../../cluster-info.md) — cluster inventory.
+- ../../../cluster-info.md (project wiki) — cluster inventory.

@@ -13,4 +13,4 @@ Files, notes, passwords and chat. Applied by the `personal` Flux Kustomization (
 ## Related
 
 - [../README.md](../README.md): how the groups fit together.
-- [../../../cluster-info.md](../../../cluster-info.md): cluster inventory.
+- ../../../cluster-info.md (project wiki): cluster inventory.

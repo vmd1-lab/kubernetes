@@ -29,4 +29,4 @@ The [kustomization.yaml](kustomization.yaml) here is the Kustomize entrypoint fo
 - [../oci/firewall/README.md](../oci/firewall/README.md) — `FirewallRule` instances reconciled after this layer.
 - [../README.md](../README.md) — the purpose groups that build on this layer.
 - [../../clusters/vmd1/operators.yaml](../../clusters/vmd1/operators.yaml) — the Flux Kustomization that reconciles this layer.
-- [../../../docs/manifests.md](../../../docs/manifests.md) — detailed per-component inventory.
+- ../../../docs/manifests.md (project wiki) — detailed per-component inventory.

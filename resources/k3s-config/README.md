@@ -21,7 +21,7 @@ Canonical content of the k3s control-plane settings that Flux cannot apply becau
 2. `_scripts/apply-k3s-config.sh <ssh-target>` to review the diff, then with `--apply`. It never restarts k3s.
 3. Restart the control plane (`systemctl restart k3s`). The control plane is a single node, so the API is down for the restart.
 4. Re-encrypt existing Secrets: `k3s secrets-encrypt status`, then `k3s secrets-encrypt reencrypt` once it reports the new key is active.
-5. Update [../../../docs/host-config.md](../../../docs/host-config.md) with the date applied.
+5. Update ../../../docs/host-config.md (project wiki) with the date applied.
 
 ## hades-01 control plane stalls
 
@@ -84,4 +84,4 @@ hades-01 reports `allocatable.memory` equal to `capacity` (8145608Ki): no `kube-
 ## Related
 
 - [../policies/admission/README.md](../policies/admission/README.md) — policy violations appear in this audit log.
-- [../../../docs/host-config.md](../../../docs/host-config.md) — host config outside GitOps.
+- ../../../docs/host-config.md (project wiki) — host config outside GitOps.

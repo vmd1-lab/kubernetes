@@ -13,4 +13,4 @@ Identity: the lldap directory, the Authelia OIDC provider and the per-domain oau
 ## Related
 
 - [../README.md](../README.md): how the groups fit together.
-- [../../../cluster-info.md](../../../cluster-info.md): cluster inventory.
+- ../../../cluster-info.md (project wiki): cluster inventory.

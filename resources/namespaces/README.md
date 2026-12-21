@@ -22,4 +22,4 @@ Every Namespace in the `vmd1` cluster, applied by the `namespaces` Flux Kustomiz
 ## Related
 
 - [../README.md](../README.md) — the layer order.
-- [../../../cluster-info.md](../../../cluster-info.md) — cluster inventory.
+- ../../../cluster-info.md (project wiki) — cluster inventory.

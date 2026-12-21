@@ -22,4 +22,4 @@ One `Node` manifest per node carrying the labels workloads select on, applied by
 ## Related
 
 - [../README.md](../README.md): layer order.
-- [../../../cluster-info.md](../../../cluster-info.md): node inventory.
+- ../../../cluster-info.md (project wiki): node inventory.

@@ -59,10 +59,10 @@ namespaces ──► crds ──► operators ──┬──► vpn, oci, proxy
 | `<group>.yaml` (10) and [edge.yaml](edge.yaml) | One Flux `Kustomization` per purpose group: `./resources/<group>`, `dependsOn: operators`, SOPS decryption, 5m timeout. |
 | [flux-system/](flux-system/README.md) | Flux bootstrap manifests (components + GitRepository sync), reconciled by Flux. |
 
-> Every layer uses `interval: 10m` and `prune: true`; all but `node-labels` use `wait: true`. Objects that must never be deleted by a prune (Namespaces, CRDs, Nodes) carry `kustomize.toolkit.fluxcd.io/prune: disabled`. To move objects between Kustomizations, pause pruning on the source in git first; see [docs/history/flux-layer-split-2026-10-25.md](../../../docs/history/flux-layer-split-2026-10-25.md).
+> Every layer uses `interval: 10m` and `prune: true`; all but `node-labels` use `wait: true`. Objects that must never be deleted by a prune (Namespaces, CRDs, Nodes) carry `kustomize.toolkit.fluxcd.io/prune: disabled`. To move objects between Kustomizations, pause pruning on the source in git first; see docs/history/flux-layer-split-2026-10-25.md (project wiki).
 
 ## Related
 
 - [flux-system/README.md](flux-system/README.md) — how Flux itself is bootstrapped and synced to this repository.
 - [../../resources/README.md](../../resources/README.md) — the layered manifest tree these Kustomizations point at.
-- [../../../cluster-info.md](../../../cluster-info.md) — cluster inventory, node labels, and helm chart versions.
+- ../../../cluster-info.md (project wiki) — cluster inventory, node labels, and helm chart versions.

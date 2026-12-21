@@ -12,4 +12,4 @@ Shared platform services: the private registry and Longhorn's UI and backup targ
 ## Related
 
 - [../README.md](../README.md): how the groups fit together.
-- [../../../cluster-info.md](../../../cluster-info.md): cluster inventory.
+- ../../../cluster-info.md (project wiki): cluster inventory.

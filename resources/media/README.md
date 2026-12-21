@@ -13,4 +13,4 @@ Streaming, reading and media APIs. Applied by the `media` Flux Kustomization ([.
 ## Related
 
 - [../README.md](../README.md): how the groups fit together.
-- [../../../cluster-info.md](../../../cluster-info.md): cluster inventory.
+- ../../../cluster-info.md (project wiki): cluster inventory.
