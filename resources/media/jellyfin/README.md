@@ -44,3 +44,6 @@ Jellyfin uses the SSO Authentication plugin (XXX.XXX.XXX.XXX, from the `https://
 
 Enrolled in `netpol-baseline` (these policies cover the whole `media` namespace: Traefik may reach 8096, Seerr's 5055 and vodbridge's 8080; Prometheus 8096) and `netpol-egress-public` (metadata providers and the SSO plugin's calls to `identity.vmd1.homelab`, which resolves to Cloudflare's public addresses from inside the cluster, checked 2026-11-02). The LAN, other nodes and the cloud metadata endpoint are blocked. Jellyfin is ClusterIP only, so no LAN-ingress rule is needed. See [policies/components](../../policies/components/README.md).
 
+## Sign-in
+
+SSO (Authelia, via the SSO-Auth plugin) finishes in a same-origin iframe, so the route uses `security-headers-sameorigin`.
