@@ -54,7 +54,7 @@ spec:
             - name: DOWNLOAD_DIR
               value: /media
             - name: MOVIES_DIR
-              value: /media/movies
+              value: /media/films # Jellyfin's Movies library
             - name: TV_DIR
               value: /media/tv
             # On the media disk, so a finished download is renamed rather than copied.

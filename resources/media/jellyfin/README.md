@@ -14,7 +14,7 @@ This directory manages Jellyfin, the homelab streaming server. Seerr (request ma
 - **Node Co-location**: Jellyfin is pinned to node `hades-01` via `nodeSelector` so it can mount the local media host path (`/mnt/huge/media`) without network overhead.
 - **Resource Tuning**: Dotnet garbage collection (`DOTNET_GCDynamicAdaptationMode=1`, `MALLOC_TRIM_THRESHOLD_=100000`) is tuned to minimize inactive memory consumption.
 - **SSO**: Jellyfin signs in through Authelia using the SSO Authentication plugin (see [Jellyfin SSO](#jellyfin-sso)).
-- **Requests and downloads**: [Seerr](../seerr/README.md) and [vodbridge](../vodbridge/README.md) replace the old download agent. vodbridge writes to `/media/movies` and `/media/tv`; add those as Jellyfin libraries.
+- **Requests and downloads**: [Seerr](../seerr/README.md) and [vodbridge](../vodbridge/README.md) replace the old download agent. vodbridge writes to the folders of the Movies (`/media/films`) and Shows (`/media/tv`) libraries.
 
 ## Services & Routers
 

@@ -8,7 +8,8 @@ Takes approved requests from [Seerr](../seerr/README.md), finds them in an Xtrea
 | [ingressroute.yaml](ingressroute.yaml) | Traefik route. |
 | [secrets.sops.yaml](secrets.sops.yaml) | `XTREAM_URL`, `XTREAM_USER`, `XTREAM_PASS`, `TMDB_KEY`, `API_KEY`. Edit with `sops`; restart the Deployment afterwards. |
 
-- Files go to `/media/movies/Title (Year) [tmdbid-N]/` and `/media/tv/Title (Year) [tmdbid-N]/Season NN/`; partial downloads to `/media/.incomplete`.
+- Files go to `/media/films/Title (Year) [tmdbid-N]/` and `/media/tv/Title (Year) [tmdbid-N]/Season NN/`; partial downloads to `/media/.incomplete`.
+- `keep.txt` in `/media/films` and `/media/tv` stops Jellyfin skipping an empty library, so scans can remove missing items.
 - `MAX_STREAMS=1`: provider connections are shared with every other player. Do not raise it above the plan.
 - `MAX_RES=2160`: 4K releases are preferred when the provider has them.
 - `MIN_FREE_GB=20`: downloads fail rather than fill the media disk.
