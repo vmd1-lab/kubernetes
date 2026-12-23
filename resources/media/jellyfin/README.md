@@ -14,7 +14,7 @@ This directory manages Jellyfin, the homelab streaming server. Seerr (request ma
 - **Node Co-location**: Jellyfin is pinned to node `hades-01` via `nodeSelector` so it can mount the local media host path (`/mnt/huge/media`) without network overhead.
 - **Resource Tuning**: Dotnet garbage collection (`DOTNET_GCDynamicAdaptationMode=1`, `MALLOC_TRIM_THRESHOLD_=100000`) is tuned to minimize inactive memory consumption.
 - **SSO**: Jellyfin signs in through Authelia using the SSO Authentication plugin (see [Jellyfin SSO](#jellyfin-sso)).
-- **Removed workloads**: Seerr (`seerr.vmd1.homelab`) and the download agent (`download.vmd1.homelab`) are gone, along with the `registry-kmnet-creds` pull secret. The `seerr-config` PVC is not deleted by Flux and must be removed by hand if the data is no longer wanted.
+- **Requests and downloads**: [Seerr](../seerr/README.md) and [vodbridge](../vodbridge/README.md) replace the old download agent. vodbridge writes to `/media/movies` and `/media/tv`; add those as Jellyfin libraries.
 
 ## Services & Routers
 
@@ -42,5 +42,5 @@ Jellyfin uses the SSO Authentication plugin (XXX.XXX.XXX.XXX, from the `https://
 
 ## Network policy
 
-Enrolled in `netpol-baseline` (HTTP 8096 from Traefik, Prometheus on the same port) and `netpol-egress-public` (metadata providers and the SSO plugin's calls to `identity.vmd1.homelab`, which resolves to Cloudflare's public addresses from inside the cluster, checked 2026-11-02). The LAN, other nodes and the cloud metadata endpoint are blocked. Jellyfin is ClusterIP only, so no LAN-ingress rule is needed. See [policies/components](../../policies/components/README.md).
+Enrolled in `netpol-baseline` (these policies cover the whole `media` namespace: Traefik may reach 8096, Seerr's 5055 and vodbridge's 8080; Prometheus 8096) and `netpol-egress-public` (metadata providers and the SSO plugin's calls to `identity.vmd1.homelab`, which resolves to Cloudflare's public addresses from inside the cluster, checked 2026-11-02). The LAN, other nodes and the cloud metadata endpoint are blocked. Jellyfin is ClusterIP only, so no LAN-ingress rule is needed. See [policies/components](../../policies/components/README.md).
 

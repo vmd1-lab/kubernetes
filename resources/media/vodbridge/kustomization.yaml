@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# NetworkPolicies for the media namespace are declared once, in ../jellyfin.
+resources:
+  - manifest.yaml
+  - ingressroute.yaml
+  - secrets.sops.yaml

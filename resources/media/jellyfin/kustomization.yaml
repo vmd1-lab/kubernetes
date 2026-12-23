@@ -18,6 +18,9 @@ patches:
   - target: {kind: NetworkPolicy, name: allow-ingress-traefik}
     patch: |-
       - {op: replace, path: /spec/ingress/0/ports/0/port, value: 8096}
+      # These policies cover the whole namespace: Seerr (5055) and vodbridge (8080) too.
+      - {op: add, path: /spec/ingress/0/ports/-, value: {protocol: TCP, port: 5055}}
+      - {op: add, path: /spec/ingress/0/ports/-, value: {protocol: TCP, port: 8080}}
   - target: {kind: NetworkPolicy, name: allow-ingress-monitoring}
     patch: |-
       - {op: replace, path: /spec/ingress/0/ports/0/port, value: 8096}

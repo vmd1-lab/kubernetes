@@ -1,0 +1,112 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vodbridge-data
+  namespace: media
+spec:
+  storageClassName: local-path
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vodbridge
+  namespace: media
+  labels:
+    app.kubernetes.io/name: vodbridge
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate # one sqlite database, and one set of provider streams
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vodbridge
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vodbridge
+    spec:
+      automountServiceAccountToken: false
+      # Same node as Jellyfin: both use the hostPath media directory.
+      nodeSelector:
+        kubernetes.io/hostname: hades-01
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: vodbridge
+          image: ghcr.io/vmd1-lab/vodbridge:0.2.2@sha256:c20aa9fbacaa1bb9ff0b32ce9eb84d01e2c69dc346d567795c729faee4c925d8
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: vodbridge
+          env:
+            - name: DATA_DIR
+              value: /data
+            - name: DOWNLOAD_DIR
+              value: /media
+            - name: MOVIES_DIR
+              value: /media/movies
+            - name: TV_DIR
+              value: /media/tv
+            # On the media disk, so a finished download is renamed rather than copied.
+            - name: INCOMPLETE_DIR
+              value: /media/.incomplete
+            - name: MAX_STREAMS
+              value: "1"
+            # Prefer releases up to 4K.
+            - name: MAX_RES
+              value: "2160"
+            - name: MIN_FREE_GB
+              value: "20"
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: media, mountPath: /media}
+            - {name: tmp, mountPath: /tmp}
+          resources:
+            requests:
+              cpu: 20m
+              memory: 96Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: vodbridge-data
+        - name: media
+          hostPath:
+            path: /mnt/huge/media
+            type: Directory
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vodbridge
+  namespace: media
+spec:
+  selector:
+    app.kubernetes.io/name: vodbridge
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

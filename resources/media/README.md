@@ -8,6 +8,8 @@ Streaming, reading and media APIs. Applied by the `media` Flux Kustomization ([.
 | :--- | :--- |
 | [jellyfin/](jellyfin/README.md) | Jellyfin streaming (Authelia SSO). |
 | [bookorbit/](bookorbit/README.md) | Digital library and reading platform (ebooks, audiobooks, comics, PDFs) with CNPG backend. |
+| [seerr/](seerr/README.md) | Request management; approved requests go to vodbridge by webhook. |
+| [vodbridge/](vodbridge/README.md) | Downloads requested titles from an Xtream VOD catalogue into the Jellyfin library. |
 | [cinepro/](cinepro/README.md) | Media-aggregation API backend (`cinepro-core`) with Redis caching. |
 
 ## Related
