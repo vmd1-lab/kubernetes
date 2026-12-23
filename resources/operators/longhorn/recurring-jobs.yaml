@@ -83,6 +83,7 @@ spec:
   groups:
     - default
     - rca-daily
+    - media
   retain: 0
   concurrency: 1
   labels: {}

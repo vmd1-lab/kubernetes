@@ -223,8 +223,8 @@ metadata:
 spec:
   hard:
     pods: "10"
-    persistentvolumeclaims: "5"
-    requests.storage: "20Gi"
+    persistentvolumeclaims: "8"
+    requests.storage: "230Gi"
 ---
 apiVersion: v1
 kind: ResourceQuota

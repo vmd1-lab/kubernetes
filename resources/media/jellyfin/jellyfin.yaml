@@ -40,20 +40,31 @@ spec:
     persistence:
       config:
         enabled: true
-        accessMode: ReadWriteOnce
-        size: 5Gi
-        storageClass: local-path
+        existingClaim: jellyfin-config-longhorn
       media:
         enabled: true
-        type: hostPath
-        hostPath: /mnt/huge/media
+        type: pvc
+        existingClaim: media
         readOnly: false  # chart >= 3.4 defaults /media to read-only; keep it writable as before
       cache:
         enabled: false
-    
+
+    # Both volumes are single-attach: the old pod must let go before the new one starts.
+    deploymentStrategy:
+      type: Recreate
+
     nodeSelector:
-      kubernetes.io/hostname: hades-01
-    
+      topology.kubernetes.io/zone: uk-home
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+                - key: kubernetes.io/hostname
+                  operator: In
+                  values: [hades-02]
+
     resources:
       requests:
         cpu: 50m

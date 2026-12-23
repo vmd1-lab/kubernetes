@@ -4,7 +4,7 @@ Takes approved requests from [Seerr](../seerr/README.md), finds them in an Xtrea
 
 | File | Description |
 | :--- | :--- |
-| [manifest.yaml](manifest.yaml) | PVC (2 Gi `local-path`), Deployment and Service (8080), on `hades-01` with the `/mnt/huge/media` host path. |
+| [manifest.yaml](manifest.yaml) | PVC (2 Gi `longhorn-single-replica`), Deployment and Service (8080). Runs on Jellyfin's node, with the [media volume](../storage/README.md). |
 | [ingressroute.yaml](ingressroute.yaml) | Traefik route. |
 | [secrets.sops.yaml](secrets.sops.yaml) | `XTREAM_URL`, `XTREAM_USER`, `XTREAM_PASS`, `TMDB_KEY`, `API_KEY`. Edit with `sops`; restart the Deployment afterwards. |
 

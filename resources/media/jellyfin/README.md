@@ -11,7 +11,7 @@ This directory manages Jellyfin, the homelab streaming server. Seerr (request ma
 
 ## Design Decisions
 
-- **Node Co-location**: Jellyfin is pinned to node `hades-01` via `nodeSelector` so it can mount the local media host path (`/mnt/huge/media`) without network overhead.
+- **Scheduling**: any uk-home node, preferring `hades-02`; [vodbridge](../vodbridge/README.md) follows it because the media volume is single-attach.
 - **Resource Tuning**: Dotnet garbage collection (`DOTNET_GCDynamicAdaptationMode=1`, `MALLOC_TRIM_THRESHOLD_=100000`) is tuned to minimize inactive memory consumption.
 - **SSO**: Jellyfin signs in through Authelia using the SSO Authentication plugin (see [Jellyfin SSO](#jellyfin-sso)).
 - **Requests and downloads**: [Seerr](../seerr/README.md) and [vodbridge](../vodbridge/README.md) replace the old download agent. vodbridge writes to the folders of the Movies (`/media/films`) and Shows (`/media/tv`) libraries.
@@ -23,12 +23,12 @@ This directory manages Jellyfin, the homelab streaming server. Seerr (request ma
 
 ## Storage
 
-- **Core Media Storage**: direct host path mapping (`/mnt/huge/media`) to eliminate virtualization disk overhead when streaming multi-gigabyte media.
-- **Jellyfin Config Storage**: PVC on the `local-path` class (size `5Gi`) holding server metadata, images, and user progress databases.
+- **Media**: the 200 Gi Longhorn volume `media` at `/media` ([storage](../storage/README.md)).
+- **Config**: `jellyfin-config-longhorn` (`5Gi`), holding server metadata, images and user progress databases. The old `local-path` claim `jellyfin-config` is kept by hand as a fallback.
 
 ## Constraints & Scheduling
 
-- **Node Selectors**: pinned to node `hades-01` via `kubernetes.io/hostname: hades-01`.
+- **Node Selectors**: `topology.kubernetes.io/zone: uk-home`, preferring `hades-02`.
 - **Resource Limits**: request `250m` CPU, `512Mi` RAM; limit `2` CPU, `4Gi` RAM.
 
 ## Jellyfin SSO

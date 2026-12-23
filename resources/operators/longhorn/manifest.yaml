@@ -21,6 +21,8 @@ spec:
       snapshotterReplicaCount: 2
     defaultSettings:
       createDefaultDiskLabeledNodes: true
+      # Volumes without a diskSelector stay off tagged disks (the media disk).
+      allowEmptyDiskSelectorVolume: false
       systemManagedComponentsNodeSelector: "storage.vmd1.homelab/longhorn-client:true"
       storageNetwork: "longhorn-system/storage-macvlan-eth0"
       taintToleration: ""
