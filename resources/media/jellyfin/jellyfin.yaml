@@ -23,6 +23,8 @@ spec:
     podSecurityContext:
       seccompProfile:
         type: RuntimeDefault
+      # hades-02's "render" group, which owns /dev/dri/renderD128.
+      supplementalGroups: [991]
     securityContext:
       allowPrivilegeEscalation: false
 
@@ -53,22 +55,16 @@ spec:
     deploymentStrategy:
       type: Recreate
 
+    # hades-02 has the GPU used for transcoding.
     nodeSelector:
-      topology.kubernetes.io/zone: uk-home
-    affinity:
-      nodeAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            preference:
-              matchExpressions:
-                - key: kubernetes.io/hostname
-                  operator: In
-                  values: [hades-02]
+      kubernetes.io/hostname: hades-02
 
     resources:
       requests:
         cpu: 50m
         memory: 256Mi
+        gpu.intel.com/i915: "1"
       limits:
         cpu: "2"
         memory: 4Gi
+        gpu.intel.com/i915: "1"

@@ -11,7 +11,7 @@ This directory manages Jellyfin, the homelab streaming server. Seerr (request ma
 
 ## Design Decisions
 
-- **Scheduling**: any uk-home node, preferring `hades-02`; [vodbridge](../vodbridge/README.md) follows it because the media volume is single-attach.
+- **Scheduling**: pinned to `hades-02` for its GPU; [vodbridge](../vodbridge/README.md) follows it because the media volume is single-attach.
 - **Resource Tuning**: Dotnet garbage collection (`DOTNET_GCDynamicAdaptationMode=1`, `MALLOC_TRIM_THRESHOLD_=100000`) is tuned to minimize inactive memory consumption.
 - **SSO**: Jellyfin signs in through Authelia using the SSO Authentication plugin (see [Jellyfin SSO](#jellyfin-sso)).
 - **Requests and downloads**: [Seerr](../seerr/README.md) and [vodbridge](../vodbridge/README.md) replace the old download agent. vodbridge writes to the folders of the Movies (`/media/films`) and Shows (`/media/tv`) libraries.
@@ -28,8 +28,12 @@ This directory manages Jellyfin, the homelab streaming server. Seerr (request ma
 
 ## Constraints & Scheduling
 
-- **Node Selectors**: `topology.kubernetes.io/zone: uk-home`, preferring `hades-02`.
-- **Resource Limits**: request `250m` CPU, `512Mi` RAM; limit `2` CPU, `4Gi` RAM.
+- **Node Selectors**: `kubernetes.io/hostname: hades-02`. Jellyfin does not fail over to `hades-01`.
+- **Resource Limits**: request `50m` CPU, `256Mi` RAM; limit `2` CPU, `4Gi` RAM; one `gpu.intel.com/i915`.
+
+## Hardware transcoding
+
+VA-API on the HD Graphics 520 (Skylake) of `hades-02`, given to the pod by the [Intel GPU device plugin](../../platform/intel-gpu-plugin/README.md). The setting is in the config volume (Dashboard > Playback > Transcoding), not in this repo. HEVC 10-bit, VP9 and AV1 are decoded on the CPU: this GPU has no full hardware decoder for them.
 
 ## Jellyfin SSO
 
