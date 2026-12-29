@@ -2,16 +2,6 @@
 
 oauth2-proxy provides Traefik ForwardAuth for every protected domain, using [Authelia](../authelia/README.md) (`identity.vmd1.homelab`) as the OIDC provider. It replaces the `authentik-auth` middleware.
 
-## Table of Contents
-
-- [Files](#files)
-- [Design Decisions](#design-decisions)
-- [Dependencies](#dependencies)
-- [Services & Routers](#services--routers)
-- [Using the Middleware](#using-the-middleware)
-- [Constraints & Scheduling](#constraints--scheduling)
-- [Configs & Credentials](#configs--credentials)
-
 ## Files
 
 | File | Description |
@@ -31,48 +21,3 @@ oauth2-proxy provides Traefik ForwardAuth for every protected domain, using [Aut
 - **Only `/oauth2/*` is routed** on the `secure.<domain>` hosts; everything else there 404s.
 - **Hardened pods**: non-root, read-only root filesystem, all capabilities dropped.
 - **Home-only for now**: pods run in `uk-home`; nothing is scheduled on the ingress/edge nodes.
-
-## Dependencies
-
-- **Authelia** at `https://identity.vmd1.homelab` (OIDC discovery runs at startup via the public hostname; pods will not become ready if it is unreachable).
-- **Traefik** for the `IngressRoute` and `Middleware` CRDs.
-- DNS: the `*.vmd1.homelab`, `*.vmd1.homelab`, `*.vmd1.homelab` and `*.vmd1.homelab` wildcard CNAMEs already resolve `secure.<domain>` to the ingress; the wildcard certificate covers them.
-
-## Services & Routers
-
-| Domain | Service / Middleware | Callback host | Client ID |
-| :--- | :--- | :--- | :--- |
-| `vmd1.homelab` | `oauth2-proxy-kmnet-uk` | `secure.vmd1.homelab` | `oauth2-proxy-kmnet-uk` |
-| `vmd1.homelab` | `oauth2-proxy-vmd1-dev` | `secure.vmd1.homelab` | `oauth2-proxy-vmd1-dev` |
-| `vmd1.homelab` | `oauth2-proxy-010356-xyz` | `secure.vmd1.homelab` | `oauth2-proxy-010356-xyz` |
-| `vmd1.homelab` | `oauth2-proxy-848226-xyz` | `secure.vmd1.homelab` | `oauth2-proxy-848226-xyz` |
-
-## Protected Hosts
-
-Hosts currently gated by the `oauth2-proxy-kmnet-uk` middleware: `headlamp.vmd1.homelab`, `longhorn.vmd1.homelab`, `traefik.vmd1.homelab`, `edit-home.vmd1.homelab`, `matter.vmd1.homelab`, `unifi.vmd1.homelab` and `status.vmd1.homelab`. Access requires membership of the lldap group `Domain: vmd1.homelab` plus Authelia two-factor.
-
-**Tailnet only**: the route has the `tailnet-only` middleware first ([proxy/traefik](../../proxy/traefik/README.md)), so it is reachable only with Tailscale on; everyone else gets the branded 403. Of these, `headlamp`, `longhorn`, `traefik`, `edit-home`, `matter`, `unifi`, `status` (vmd1.homelab) and `lab.vmd1.homelab` also have `tailnet-only` in front of the login.
-
-## Using the Middleware
-
-Reference the middleware for the route's domain from any `IngressRoute`:
-
-```yaml
-middlewares:
-  - name: oauth2-proxy-kmnet-uk
-    namespace: oauth2-proxy
-```
-
-## Constraints & Scheduling
-
-- 2 replicas per domain, `RollingUpdate` (`maxUnavailable: 0`), `nodeSelector` `topology.kubernetes.io/zone: uk-home`, soft preference for `hades-02`.
-- Requests `10m` / `32Mi`, limits `250m` / `128Mi` per pod. Image pinned to `quay.io/oauth2-proxy/oauth2-proxy:v7.15.5`.
-
-## Configs & Credentials
-
-- **Secret `oauth2-proxy-secrets`**: `client-secret-<domain-slug>` (plaintext counterpart of the hash in Authelia's config) and `cookie-secret-<domain-slug>` (32-byte url-safe base64) for `kmnet-uk`, `vmd1-dev`, `010356-xyz`, `848226-xyz`.
-
-## Network policy
-
-Enrolled in the NetworkPolicy baseline (docs/cluster-hardening-plan.md, Appendix E): baseline, egress-any. Ingress port 4180. Same-namespace traffic is allowed; everything else is denied by default.
-

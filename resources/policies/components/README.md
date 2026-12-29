@@ -11,35 +11,3 @@ Reusable kustomize Components for default-deny networking (see `docs/cluster-har
 | [netpol-api-server](netpol-api-server/README.md) | egress to the Kubernetes API | operators, controllers, Headlamp |
 
 Always include `netpol-baseline`; the others only add allows on top of it.
-
-## Enrolling an app
-
-```yaml
-# <group>/<app>/kustomization.yaml
-components:
-  - ../../policies/components/netpol-baseline
-
-patches:
-  - target: {kind: NetworkPolicy}                       # components carry no namespace
-    patch: |-
-      - {op: add, path: /metadata/namespace, value: <namespace>}
-  - target: {kind: NetworkPolicy, name: allow-ingress-traefik}
-    patch: |-
-      - {op: replace, path: /spec/ingress/0/ports/0/port, value: <app port>}
-  - target: {kind: NetworkPolicy, name: allow-ingress-monitoring}
-    patch: |-
-      - {op: replace, path: /spec/ingress/0/ports/0/port, value: <metrics port>}
-```
-
-Both ports default to the placeholder `1`, so a forgotten patch fails closed. The app's own manifests need nothing.
-
-## Cluster-wide ranges
-
-Every CIDR the components need is in one file, [../vars/cluster-ranges.yaml](../vars/README.md), injected with kustomize `replacements`. Flux `postBuild.substituteFrom` is deliberately not used: seven manifests contain literal `${...}`. Each component pulls the vars through its own `ranges/` directory (a uniquely suffixed copy), because kustomize rejects two resources with the same name when an app includes several components. The ConfigMap is `local-config`, so it is never rendered.
-
-## Checking
-
-```bash
-kubectl kustomize resources/<group>/<app>
-kubectl kustomize resources/<group>/<app> | kubectl apply --dry-run=server -f -   # SOPS secrets in the output will not dry-run
-```

@@ -4,14 +4,6 @@ Traefik is a modern HTTP reverse proxy and load balancer designed to deploy micr
 
 This folder contains only the **controller HelmChart**. The Traefik custom resources that build on it (middlewares, TLS options, dashboard, LoadBalancer) live in [proxy/traefik/](../../proxy/traefik/README.md).
 
-## Table of Contents
-
-- [Files](#files)
-- [Design Decisions](#design-decisions)
-- [Dependencies](#dependencies)
-- [Services & Routers](#services--routers)
-- [Related](#related)
-
 ## Files
 
 | File | Description |
@@ -31,30 +23,5 @@ This folder contains only the **controller HelmChart**. The Traefik custom resou
 - **GeoIP Database & Country Plugin**: the DaemonSet mounts the node's `/var/lib/geoip` (written by the [geoip-updater](../../edge/geoip-updater/README.md)) read-only at `/geoip`, and a second inline plugin, `vmd1geo` (`mmdb.go` reader + `plugin.go` middleware), looks up the country of non-Cloudflare clients from `GeoLite2-Country.mmdb`. Its Cloudflare range list is a third copy of the `trustedIPs` list: keep them in sync. The middleware object is in [proxy/traefik](../../proxy/traefik/README.md).
 - **Trace Plugin**: the `vmd1trace` local plugin (`CF-IPCountry` is trusted only from Cloudflare peers; its built-in Cloudflare range list must be kept in sync with the `trustedIPs` lists above) (text for curl, HTML for browsers using the shared vmd1 stylesheet from [vmd1-lab/error-pages](https://github.com/vmd1-lab/error-pages), JSON via `?format=json`; the Edge section has an inline-SVG dotted world map (land path and country centroids generated from Natural Earth, region coordinates in `regionPos`, add a new region there when a node zone is added); the CSS is embedded in the Go source, so keep both in sync; tested under Yaegi, whose tuple assignments in `switch` cases misbehave) (`experimental.localPlugins`, `inlinePlugin` ConfigMap, Go source embedded in the HelmChart values) backs `/.vmd1/trace`; the `NODE_NAME` env var (downward API) feeds `node-name`. The route and middleware live in [proxy/traefik/](../../proxy/traefik/README.md).
 - **Country on Every Request & in the Logs**: the `websecure` entrypoint runs `traefik-geo-country` before `traefik-error-pages` (both in [proxy/traefik](../../proxy/traefik/README.md), which must be applied first), so every route sees a trustworthy `CF-IPCountry` (Cloudflare's value, or a GeoLite2-Country lookup for direct clients; `XX` when unknown) and `X-Vmd1-Geo-Source`. Both headers are kept in the JSON access log (Go canonicalises them to `request_Cf-Ipcountry` and `request_X-Vmd1-Geo-Source`; Traefik plugins cannot add or rename log fields), and Promtail exposes them as the Loki labels `ClientCountry` and `ClientCountrySource` (see [monitoring](../../observability/monitoring/README.md)), e.g. `{container_name="traefik", ClientCountry="RU"}`.
-- **Entrypoint Limits & Error Pages**: `websecure` has `http.maxHeaderBytes=65536` (default 1 MiB), `http2.maxConcurrentStreams=100` (default 250) and the entrypoint-level middleware `traefik-error-pages@kubernetescrd` (defined in [proxy/traefik](../../proxy/traefik/README.md); that folder must be applied before this argument rolls out). `transport.respondingTimeouts.readTimeout=2h` on `websecure` (Traefik v3's default 60s read timeout cut every upload that took longer than a minute, e.g. big files to [SFTPGo](../../personal/sftpgo/README.md)); idle keeps the default (180s) and there is no write timeout.
+- **Entrypoint Limits & Error Pages**: `websecure` has `http.maxHeaderBytes=65536` (default 1 MiB), `http2.maxConcurrentStreams=100` (default 250) and the entrypoint-level middleware `traefik-error-pages@kubernetescrd` (defined in [proxy/traefik](../../proxy/traefik/README.md); that folder must be applied before this argument rolls out). `transport.respondingTimeouts.readTimeout=2h` on `websecure` (Traefik v3's default 60s read timeout cut every upload that took longer than a minute, e.g. big files to SFTPGo); idle keeps the default (180s) and there is no write timeout.
 - **Server Transport Timeouts**: Dial/response-header timeouts set to 15s and idle connection timeout to 90s.
-
-## Dependencies
-
-- **Cert-Manager**: Relies on the `cluster-wildcard-tls` Secret in the `traefik` namespace for SSL handshakes (see [cert-manager](../cert-manager/README.md)).
-- **oauth2-proxy**: The `oauth2-proxy-kmnet-uk` middleware (used by the dashboard and other routes) is defined in the `oauth2-proxy` namespace.
-
-## Services & Routers
-
-- **Ports Exposed** (host network):
-  - `web` (80, redirects to HTTPS), `websecure` (443 HTTPS, HTTP/3), `matrix-fed` (8448), `dot` (853 DNS over TLS), `traefik` (81, dashboard API).
-- **Ingress Routes / middlewares / LoadBalancer**: Defined in [proxy/traefik/](../../proxy/traefik/README.md).
-
-## Storage
-
-No persistent volume claims are used. Traefik is a stateless reverse-proxy, pulling routing specifications dynamically from Kubernetes API resources (CRDs).
-
-## Probes
-
-The chart's default probes (2 s timeout, liveness killed after 3 misses) are loosened in the values: liveness 10 s x 6, readiness 5 s x 3, plus a startup probe (5 s x 36) so liveness starts only once Traefik is up. On the 1 GB edge nodes a memory stall (zeus-01 had 58 restarts in 16 days) otherwise got Traefik killed, and its restart (binary, geo plugin, GeoIP DBs) caused more page faults and kept the node stalled.
-
-## Related
-
-- [proxy/traefik/README.md](../../proxy/traefik/README.md) — middlewares, TLS options, dashboard route, and `uk-home` LoadBalancer.
-- [cert-manager/README.md](../cert-manager/README.md) — supplies the `cluster-wildcard-tls` certificate.
-- [../README.md](../README.md) — the CRDs & operators layer this folder belongs to.
