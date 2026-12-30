@@ -14,6 +14,14 @@ Self-hosted Matrix: the `continuwuity` homeserver for `vmd1.homelab`, a FluffyCh
 | Discord | [bridges/discord.yaml](bridges/discord.yaml) | `mautrix/discord` (legacy layout) | `@bot.discord` | 29334 | running |
 | LinkedIn | [bridges/linkedin.yaml](bridges/linkedin.yaml) | `mautrix/linkedin` | `@bot.linkedin` | 29341 | running |
 
+## Encryption
+
+Bridged rooms are end-to-end encrypted between your client and the bridge (`encryption` in
+[config/](config)); the bridge still reads messages in order to pass them on. The bots create their
+devices with MSC4190, so each registration has `io.element.msc4190: true`, and continuwuity has to be
+restarted after a registration changes. Losing a bridge database or its pickle key (in
+`secrets.sops.yaml`) loses that bridge's keys.
+
 ## Signing out
 
 The bridgev2 bridges set `bridge.cleanup_on_logout`, so signing out deletes that login's

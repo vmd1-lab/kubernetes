@@ -16,6 +16,8 @@ appservice:
     displayname: Discord bridge bot
     avatar: mxc://maunium.net/nIdEykemnwdisvHbpxflpDlC
 bridge:
+  # End-to-bridge encryption: every bridged room is encrypted.
+  encryption: {allow: true, default: true, msc4190: true, allow_key_sharing: true}
   username_template: discord_{{.}}
   command_prefix: '!discord'
   public_address: https://api.vmd1.homelab/v1/bridges/discord

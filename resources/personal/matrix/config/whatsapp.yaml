@@ -20,6 +20,13 @@ bridge:
       relayed: delete
       shared_no_users: delete
       shared_has_users: delete
+# End-to-bridge encryption: every bridged room is encrypted. The pickle key is in secrets.sops.yaml.
+encryption:
+  allow: true
+  default: true
+  msc4190: true
+  self_sign: true
+  allow_key_sharing: true
 homeserver:
   address: http://continuwuity:8008
   domain: vmd1.homelab
