@@ -14,6 +14,12 @@ Self-hosted Matrix: the `continuwuity` homeserver for `vmd1.homelab`, a FluffyCh
 | Discord | [bridges/discord.yaml](bridges/discord.yaml) | `mautrix/discord` (legacy layout) | `@discordbot` | 29334 | running |
 | LinkedIn | [bridges/linkedin.yaml](bridges/linkedin.yaml) | `mautrix/linkedin` | `@linkedinbot` | 29341 | running |
 
+## Signing out
+
+The bridgev2 bridges set `bridge.cleanup_on_logout`, so signing out deletes that login's
+rooms. An expired session does not. Discord's legacy bridge has no such setting: send
+`@discordbot` `delete-all-portals` (removes every Discord room), then `logout`.
+
 Instagram keeps the appservice id `meta`, the `meta_*` ghost names and the `mautrix_meta`
 database from the old combined Meta bridge, which upstream split into separate Instagram and
 Messenger bridges in v26.07.

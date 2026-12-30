@@ -3,6 +3,15 @@ bridge:
   permissions:
     "vmd1.homelab": user
     "@*:vmd1.homelab": admin
+  # Logging out from Matrix also deletes that login's rooms. A session that
+  # merely expires keeps them.
+  cleanup_on_logout:
+    enabled: true
+    manual:
+      private: delete
+      relayed: delete
+      shared_no_users: delete
+      shared_has_users: delete
 homeserver:
   address: http://continuwuity:8008
   domain: vmd1.homelab
