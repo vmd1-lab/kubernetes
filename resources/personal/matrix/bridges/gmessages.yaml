@@ -1,0 +1,91 @@
+# Google Messages bridge
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mautrix-gmessages
+  namespace: matrix
+spec:
+  replicas: 1
+  # One instance only (two would fight over the same remote session). Not
+  # `type: Recreate`: server-side apply cannot drop the live rollingUpdate block.
+  strategy:
+    rollingUpdate: {maxSurge: 0, maxUnavailable: 1}
+  selector:
+    matchLabels:
+      app: mautrix-gmessages
+  template:
+    metadata:
+      labels:
+        app: mautrix-gmessages
+        app.kubernetes.io/name: mautrix-gmessages
+    spec:
+      automountServiceAccountToken: false
+      # Home nodes only: next to Postgres, and remote networks see the home connection at login.
+      nodeSelector:
+        topology.kubernetes.io/zone: uk-home
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1337
+        runAsGroup: 1337
+        fsGroup: 1337
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        # Merges the readable config (ConfigMap) with the secret values (Secret).
+        - name: config
+          image: dock.mau.dev/mautrix/gmessages:latest@sha256:55781872ba16600ebff3cb1bacd50f14101720bf5791298e70c0ef3c33b9b26a
+          command:
+            - sh
+            - -c
+            - yq eval-all '. as $item ireduce ({}; . * $item)' /config/config.yaml /secret/secrets.yaml > /data/config.yaml
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {cpu: 200m, memory: 64Mi}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: config, mountPath: /config, readOnly: true}
+            - {name: secret, mountPath: /secret, readOnly: true}
+      containers:
+        - name: bridge
+          image: dock.mau.dev/mautrix/gmessages:latest@sha256:55781872ba16600ebff3cb1bacd50f14101720bf5791298e70c0ef3c33b9b26a
+          # -n: never write the upgraded config back; git is the source of truth.
+          command: [/usr/bin/mautrix-gmessages, -c, /data/config.yaml, -n]
+          workingDir: /data
+          ports:
+            - containerPort: 29336
+          readinessProbe:
+            httpGet: {path: /_matrix/mau/ready, port: 29336}
+            periodSeconds: 15
+          resources:
+            requests: {cpu: 10m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: config
+          configMap:
+            name: mautrix-gmessages-config
+        - name: secret
+          secret:
+            secretName: mautrix-gmessages
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mautrix-gmessages
+  namespace: matrix
+spec:
+  # The homeserver must reach a bridge before it can report ready (it pings back at startup).
+  publishNotReadyAddresses: true
+  selector:
+    app: mautrix-gmessages
+  ports:
+    - port: 29336
+      targetPort: 29336

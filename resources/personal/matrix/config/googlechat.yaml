@@ -1,0 +1,36 @@
+# Legacy Python (pre-bridgev2) config layout.
+homeserver:
+  address: http://continuwuity:8008
+  domain: vmd1.homelab
+appservice:
+  address: http://mautrix-googlechat:29320
+  hostname: XXX.XXX.XXX.XXX
+  port: 29320
+  id: googlechat
+  bot_username: bot.googlechat
+  bot_displayname: Google Chat bridge bot
+bridge:
+  username_template: "googlechat_{userid}"
+  displayname_template: "{full_name}"
+  command_prefix: "!gc"
+  double_puppet_server_map:
+    vmd1.homelab: http://continuwuity:8008
+  double_puppet_allow_discovery: true
+  # End-to-bridge encryption: every bridged room is encrypted.
+  encryption: {allow: true, default: true, msc4190: true, allow_key_sharing: true}
+  permissions:
+    "vmd1.homelab": user
+    "@admin:vmd1.homelab": admin
+# Console only: the root filesystem is read-only.
+logging:
+  version: 1
+  formatters:
+    normal:
+      format: "[%(asctime)s] [%(levelname)s@%(name)s] %(message)s"
+  handlers:
+    console:
+      class: logging.StreamHandler
+      formatter: normal
+  root:
+    level: INFO
+    handlers: [console]

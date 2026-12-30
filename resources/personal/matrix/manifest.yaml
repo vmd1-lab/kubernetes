@@ -75,7 +75,7 @@ spec:
                 printf '[global]\nadmin_execute_errors_ignore = true\nadmin_execute = [\n'
                 printf '"appservices list",\n'
                 # Bridges that were removed; fails harmlessly once they are gone.
-                for gone in googlechat gmessages signal emaildawg; do printf '"appservices unregister %s",\n' "$gone"; done
+                for gone in signal emaildawg; do printf '"appservices unregister %s",\n' "$gone"; done
                 for reg in /registrations/*.yaml; do
                   printf "'%s" "''appservices register"
                   printf '\n```yaml\n'
@@ -155,6 +155,12 @@ spec:
               - secret:
                   name: mautrix-linkedin
                   items: [{key: registration.yaml, path: linkedin.yaml}]
+              - secret:
+                  name: mautrix-gmessages
+                  items: [{key: registration.yaml, path: gmessages.yaml}]
+              - secret:
+                  name: mautrix-googlechat
+                  items: [{key: registration.yaml, path: googlechat.yaml}]
               - secret:
                   name: mautrix-doublepuppet
                   items: [{key: registration.yaml, path: doublepuppet.yaml}]

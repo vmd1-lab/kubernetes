@@ -11,6 +11,8 @@ resources:
   - bridges/telegram.yaml
   - bridges/discord.yaml
   - bridges/linkedin.yaml
+  - bridges/gmessages.yaml
+  - bridges/googlechat.yaml
 
 # Hashed names, so a config change rolls the bridge.
 configMapGenerator:
@@ -32,6 +34,12 @@ configMapGenerator:
   - name: mautrix-linkedin-config
     namespace: matrix
     files: [config.yaml=config/linkedin.yaml]
+  - name: mautrix-gmessages-config
+    namespace: matrix
+    files: [config.yaml=config/gmessages.yaml]
+  - name: mautrix-googlechat-config
+    namespace: matrix
+    files: [config.yaml=config/googlechat.yaml]
 
 components:
   - ../../policies/components/netpol-baseline
@@ -53,6 +61,8 @@ patches:
       - {op: add, path: /spec/ingress/0/ports/-, value: {protocol: TCP, port: 29317}}
       - {op: add, path: /spec/ingress/0/ports/-, value: {protocol: TCP, port: 29334}}
       - {op: add, path: /spec/ingress/0/ports/-, value: {protocol: TCP, port: 29341}}
+      - {op: add, path: /spec/ingress/0/ports/-, value: {protocol: TCP, port: 29336}}
+      - {op: add, path: /spec/ingress/0/ports/-, value: {protocol: TCP, port: 29320}}
   - target: {kind: NetworkPolicy, name: allow-ingress-monitoring}
     patch: |-
       - {op: replace, path: /spec/ingress/0/ports/0/port, value: 8008}

@@ -1,6 +1,7 @@
 network:
   displayname_template: '{{or .FullName .BusinessName .PushName .Phone "Unknown user"}}'
-  send_presence_on_typing: true
+  # Off: marking you online when you type left you showing as online all the time.
+  send_presence_on_typing: false
   archive_tag: m.lowpriority
   extev_polls: true
   history_sync:
