@@ -54,8 +54,9 @@ spec:
             - python3
             - -c
             - |
-              import json, urllib.error, urllib.request, yaml
-              cfg = yaml.safe_load(open("/data/config.yaml"))["appservice"]
+              import json, urllib.error, urllib.request
+              from ruamel.yaml import YAML
+              cfg = YAML(typ="safe", pure=True).load(open("/data/config.yaml"))["appservice"]
               body = {"type": "m.login.application_service", "username": cfg["bot_username"], "inhibit_login": True}
               req = urllib.request.Request("http://continuwuity:8008/_matrix/client/v3/register", json.dumps(body).encode(),
                   {"Authorization": "Bearer " + cfg["as_token"], "Content-Type": "application/json"})
