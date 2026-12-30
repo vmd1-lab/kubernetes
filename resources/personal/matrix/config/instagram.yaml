@@ -22,7 +22,7 @@ appservice:
   port: 29319
   id: meta
   bot:
-    username: metabot
+    username: bot.instagram
     displayname: Instagram bridge bot
   username_template: 'meta_{{.}}'
 database:

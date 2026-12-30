@@ -22,7 +22,7 @@ appservice:
   port: 29327
   id: twitter
   bot:
-    username: twitterbot
+    username: bot.twitter
     displayname: X bridge bot
   username_template: 'twitter_{{.}}'
 database:

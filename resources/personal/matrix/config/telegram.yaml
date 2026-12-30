@@ -22,7 +22,7 @@ appservice:
   port: 29317
   id: telegram
   bot:
-    username: telegrambot
+    username: bot.telegram
     displayname: Telegram bridge bot
   username_template: 'telegram_{{.}}'
 database:

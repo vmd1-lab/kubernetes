@@ -30,7 +30,7 @@ appservice:
   port: 29318
   id: whatsapp
   bot:
-    username: whatsappbot
+    username: bot.whatsapp
     displayname: WhatsApp bridge bot
     avatar: mxc://maunium.net/NeXNQarUbrlYBiPCpprYsRqr
   username_template: 'whatsapp_{{.}}'

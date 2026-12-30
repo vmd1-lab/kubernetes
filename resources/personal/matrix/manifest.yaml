@@ -75,7 +75,7 @@ spec:
                 printf '[global]\nadmin_execute_errors_ignore = true\nadmin_execute = [\n'
                 printf '"appservices list",\n'
                 # Bridges that were removed; fails harmlessly once they are gone.
-                for gone in googlechat gmessages; do printf '"appservices unregister %s",\n' "$gone"; done
+                for gone in googlechat gmessages signal emaildawg; do printf '"appservices unregister %s",\n' "$gone"; done
                 for reg in /registrations/*.yaml; do
                   printf "'%s" "''appservices register"
                   printf '\n```yaml\n'

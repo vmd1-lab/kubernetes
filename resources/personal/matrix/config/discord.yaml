@@ -12,7 +12,7 @@ appservice:
     max_idle_conns: 1
   id: discord
   bot:
-    username: discordbot
+    username: bot.discord
     displayname: Discord bridge bot
     avatar: mxc://maunium.net/nIdEykemnwdisvHbpxflpDlC
 bridge:
