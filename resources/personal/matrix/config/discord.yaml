@@ -25,7 +25,7 @@ bridge:
   double_puppet_allow_discovery: true
   permissions:
     "vmd1.homelab": user
-    "@*:vmd1.homelab": admin
+    "@admin:vmd1.homelab": admin
 logging:
   min_level: info
   writers:

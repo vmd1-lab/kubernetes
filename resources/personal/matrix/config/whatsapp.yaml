@@ -11,7 +11,7 @@ bridge:
   command_prefix: '!wa'
   permissions:
     "vmd1.homelab": user
-    "@*:vmd1.homelab": admin
+    "@admin:vmd1.homelab": admin
   # Logging out from Matrix also deletes that login's rooms.
   cleanup_on_logout:
     enabled: true

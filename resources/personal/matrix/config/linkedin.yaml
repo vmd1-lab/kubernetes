@@ -2,7 +2,7 @@ bridge:
   command_prefix: '!linkedin'
   permissions:
     "vmd1.homelab": user
-    "@*:vmd1.homelab": admin
+    "@admin:vmd1.homelab": admin
   # Logging out from Matrix also deletes that login's rooms. A session that
   # merely expires keeps them.
   cleanup_on_logout:
