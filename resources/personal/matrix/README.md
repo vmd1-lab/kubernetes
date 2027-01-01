@@ -11,10 +11,10 @@ Self-hosted Matrix: the `continuwuity` homeserver for `vmd1.homelab`, a FluffyCh
 | Instagram | [bridges/instagram.yaml](bridges/instagram.yaml) | `mautrix/meta:ig-*` | `@bot.instagram` | 29319 | running |
 | X | [bridges/twitter.yaml](bridges/twitter.yaml) | `mautrix/twitter` | `@bot.twitter` | 29327 | running |
 | Telegram | [bridges/telegram.yaml](bridges/telegram.yaml) | `mautrix/telegram` | `@bot.telegram` | 29317 | **0 replicas** until it has API credentials |
-| Discord | [bridges/discord.yaml](bridges/discord.yaml) | `mautrix/discord` (legacy layout) | `@bot.discord` | 29334 | running |
+| Discord | [bridges/discord.yaml](bridges/discord.yaml) | [`vmd1/discord`](https://github.com/vmd1/discord) (bridgev2 fork) | `@bot.discord` | 29334 | running |
 | LinkedIn | [bridges/linkedin.yaml](bridges/linkedin.yaml) | `mautrix/linkedin` | `@bot.linkedin` | 29341 | running |
 | Google Messages | [bridges/gmessages.yaml](bridges/gmessages.yaml) | `mautrix/gmessages` | `@bot.gmessages` | 29336 | running |
-| Google Chat | [bridges/googlechat.yaml](bridges/googlechat.yaml) | `mautrix/googlechat` (legacy Python, no releases since 2025) | `@bot.googlechat` | 29320 | running |
+| Google Chat | [bridges/googlechat.yaml](bridges/googlechat.yaml) | [`vmd1/googlechat`](https://github.com/vmd1/googlechat) (bridgev2 fork) | `@bot.googlechat` | 29320 | running |
 
 ## Encryption
 
@@ -24,14 +24,10 @@ devices with MSC4190, so each registration has `io.element.msc4190: true`, and c
 restarted after a registration changes. Losing a bridge database or its pickle key (in
 `secrets.sops.yaml`) loses that bridge's keys.
 
-Google Chat signs in by messaging its bot: `login-cookie {…}`, see
-[mautrix's instructions](https://docs.mau.fi/bridges/python/googlechat/authentication.html).
-
 ## Signing out
 
 The bridgev2 bridges set `bridge.cleanup_on_logout`, so signing out deletes that login's
-rooms. An expired session does not. Discord's legacy bridge has no such setting: send
-`@bot.discord` `delete-all-portals` (removes every Discord room), then `logout`.
+rooms. An expired session does not.
 
 Instagram keeps the appservice id `meta`, the `meta_*` ghost names and the `mautrix_meta`
 database from the old combined Meta bridge, which upstream split into separate Instagram and

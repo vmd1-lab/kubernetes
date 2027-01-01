@@ -33,7 +33,7 @@ spec:
       initContainers:
         # Merges the readable config (ConfigMap) with the secret values (Secret).
         - name: config
-          image: dock.mau.dev/mautrix/discord:v0.7.7@sha256:065405ca2f961b2687ca577c4eb65592c139d641342a9611d98b5394f30cf84a
+          image: ghcr.io/vmd1/discord:sha-76fb585@sha256:81eb0725670db2dc574549adcbf06f11b04e77dde52b53e46cf0e3ac1dc4e24d
           command:
             - sh
             - -c
@@ -48,7 +48,7 @@ spec:
             - {name: secret, mountPath: /secret, readOnly: true}
       containers:
         - name: bridge
-          image: dock.mau.dev/mautrix/discord:v0.7.7@sha256:065405ca2f961b2687ca577c4eb65592c139d641342a9611d98b5394f30cf84a
+          image: ghcr.io/vmd1/discord:sha-76fb585@sha256:81eb0725670db2dc574549adcbf06f11b04e77dde52b53e46cf0e3ac1dc4e24d
           # -n: never write the upgraded config back; git is the source of truth.
           command: [/usr/bin/mautrix-discord, -c, /data/config.yaml, -n]
           workingDir: /data

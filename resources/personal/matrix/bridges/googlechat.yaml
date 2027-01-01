@@ -33,7 +33,7 @@ spec:
       initContainers:
         # Merges the readable config (ConfigMap) with the secret values (Secret).
         - name: config
-          image: dock.mau.dev/mautrix/googlechat:latest@sha256:4399580bb2ff89b74b6d3fb7013860ebe3fd1a057f698fefe66101720e21c18e
+          image: ghcr.io/vmd1/googlechat:sha-e58fc1c@sha256:113963daa5561a114e003219d7b264673c712f7f0f5383500f2b706c084a53d5
           command:
             - sh
             - -c
@@ -46,37 +46,12 @@ spec:
             - {name: data, mountPath: /data}
             - {name: config, mountPath: /config, readOnly: true}
             - {name: secret, mountPath: /secret, readOnly: true}
-        # This bridge creates its encryption device before its bot account exists, which the homeserver
-        # refuses. Create the account first; it retries until the homeserver knows the appservice.
-        - name: register-bot
-          image: dock.mau.dev/mautrix/googlechat:latest@sha256:4399580bb2ff89b74b6d3fb7013860ebe3fd1a057f698fefe66101720e21c18e
-          command:
-            - python3
-            - -c
-            - |
-              import json, urllib.error, urllib.request
-              from ruamel.yaml import YAML
-              cfg = YAML(typ="safe", pure=True).load(open("/data/config.yaml"))["appservice"]
-              body = {"type": "m.login.application_service", "username": cfg["bot_username"], "inhibit_login": True}
-              req = urllib.request.Request("http://continuwuity:8008/_matrix/client/v3/register", json.dumps(body).encode(),
-                  {"Authorization": "Bearer " + cfg["as_token"], "Content-Type": "application/json"})
-              try:
-                  urllib.request.urlopen(req, timeout=20)
-              except urllib.error.HTTPError as err:
-                  if json.load(err).get("errcode") != "M_USER_IN_USE":
-                      raise
-          resources:
-            requests: {cpu: 10m, memory: 32Mi}
-            limits: {cpu: 200m, memory: 128Mi}
-          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
-          volumeMounts:
-            - {name: data, mountPath: /data}
       containers:
         - name: bridge
-          image: dock.mau.dev/mautrix/googlechat:latest@sha256:4399580bb2ff89b74b6d3fb7013860ebe3fd1a057f698fefe66101720e21c18e
-          # Legacy Python bridge. -n: never write the upgraded config back; git is the source of truth.
-          command: [python3, -m, mautrix_googlechat, -c, /data/config.yaml, -n]
-          workingDir: /opt/mautrix-googlechat
+          image: ghcr.io/vmd1/googlechat:sha-e58fc1c@sha256:113963daa5561a114e003219d7b264673c712f7f0f5383500f2b706c084a53d5
+          # -n: never write the upgraded config back; git is the source of truth.
+          command: [/usr/bin/mautrix-googlechat, -c, /data/config.yaml, -n]
+          workingDir: /data
           ports:
             - containerPort: 29320
           readinessProbe:
