@@ -6,7 +6,7 @@ metadata:
   name: mautrix-telegram
   namespace: matrix
 spec:
-  replicas: 0 # needs an api_id/api_hash first, see ../README.md
+  replicas: 1
   # One instance only (two would fight over the same remote session). Not
   # `type: Recreate`: server-side apply cannot drop the live rollingUpdate block.
   strategy:
