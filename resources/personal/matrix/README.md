@@ -32,3 +32,7 @@ rooms. An expired session does not.
 Instagram keeps the appservice id `meta`, the `meta_*` ghost names and the `mautrix_meta`
 database from the old combined Meta bridge, which upstream split into separate Instagram and
 Messenger bridges in v26.07.
+
+## Browser (OAuth) sign-in
+
+Continuwuity builds its OAuth URLs from `CONTINUWUITY_WELL_KNOWN__CLIENT` (set to `https://matrix.vmd1.homelab`). Unset, they point at the apex `vmd1.homelab`, which only routes `/.well-known/matrix/support` to it.

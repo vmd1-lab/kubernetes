@@ -12,6 +12,8 @@ metadata:
   namespace: matrix
 data:
   CONTINUWUITY_SERVER_NAME: "vmd1.homelab"
+  # OAuth sign-in pages are built from this; unset, they point at the apex, which does not route to us.
+  CONTINUWUITY_WELL_KNOWN__CLIENT: "https://matrix.vmd1.homelab"
   CONTINUWUITY_DATABASE_PATH: "/var/lib/continuwuity"
   CONTINUWUITY_PORT: "8008"
   CONTINUWUITY_ADDRESS: "XXX.XXX.XXX.XXX"
